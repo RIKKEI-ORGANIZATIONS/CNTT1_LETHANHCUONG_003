@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Course List</title>
+
+</head>
+
+<body>
+
+<h1>Course List</h1>
+
+<form th:action="@{/course/list}" method="get">
+
+    <input
+            type="text"
+            name="keyword"
+            th:value="${keyword}"
+            placeholder="Search..."
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/course/add}">
+    Add Course
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+
+        <th>ID</th>
+        <th>Thumbnail</th>
+        <th>Name</th>
+        <th>Instructor</th>
+        <th>Duration</th>
+        <th>Action</th>
+
+    </tr>
+
+    <tr th:each="c : ${courses}">
+
+        <td th:text="${c.id}"></td>
+
+        <td>
+
+            <img
+                    th:if="${c.thumbnail != null}"
+                    th:src="@{'/uploads/' + ${c.thumbnail}}"
+                    width="100"
+                    height="80"
+            >
+
+            <img
+                    th:if="${c.thumbnail == null}"
+                    src="https://via.placeholder.com/100"
+                    width="100"
+                    height="80"
+            >
+
+        </td>
+
+        <td th:text="${c.courseName}"></td>
+
+        <td th:text="${c.instructor}"></td>
+
+        <td th:text="${c.duration}"></td>
+
+        <td>
+
+            <a th:href="@{'/course/edit/' + ${c.id}}">
+                Edit
+            </a>
+
+            |
+
+            <a
+                    th:href="@{'/course/delete/' + ${c.id}}"
+
+                    onclick="return confirm('Delete ?')"
+            >
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+
+</html>
